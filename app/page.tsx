@@ -30,17 +30,15 @@ const familyMeta: Record<Family, { label:string; color:string }> = {
   scorpio:{ label:"Scorpio", color:"#173f5f" },
 };
 
-type Anchor = { id:string; period:string; metric:string; result:string; detail:string; source:string; confidence:string; quarters:number[]; families:Family[] };
+type Anchor = { id:string; period:string; metric:string; result:string; detail:string; source:string; sourceUrl:string; searchPhrase:string; confidence:string; quarters:number[]; families:Family[] };
 const anchors: Anchor[] = [
-  { id:"fy24-share", period:"FY 2024", metric:"Aries share of revenue", result:"85.3% · PASS", detail:"Management described Aries as approximately 85%–90% of 2024 revenue.", source:"Deutsche Bank Technology Conference · Aug 2024", confidence:"Medium", quarters:[0,1,2,3], families:["retimer","module","gearbox"] },
-  { id:"fy25-growth", period:"FY 2025", metric:"Aries year-over-year growth", result:"70.0% · PASS", detail:"The model reproduces management's approximately 70% Aries growth comment.", source:"TD Cowen TMT Conference · May 2026", confidence:"High", quarters:[0,1,2,3,4,5,6,7], families:["retimer","module","gearbox"] },
-  { id:"taurus", period:"FY 2025", metric:"Taurus revenue and mix", result:"$128M / 15.0% · PASS", detail:"Taurus produced over $100M and approximately 15%+ of revenue.", source:"Roth & Evercore conferences · 2026", confidence:"High", quarters:[4,5,6,7], families:["taurus"] },
-  { id:"scorpio", period:"FY 2025", metric:"Scorpio P-Series mix", result:"15.0% · PASS", detail:"Scorpio P-Series represented approximately 15% of full-year revenue.", source:"2026 investor conferences", confidence:"High", quarters:[4,5,6,7], families:["scorpio"] },
-  { id:"retimer-exit", period:"Q4 2025", metric:"Retimer-equivalent mix", result:"56.0% · PASS", detail:"Standalone retimers plus embedded IC value in modules land within the disclosed 55%–60% range.", source:"Roth Conference · Mar 2026", confidence:"High", quarters:[7], families:["retimer","module"] },
-  { id:"q1-gen6", period:"Q1 2026", metric:"PCIe Gen 6 portfolio share", result:"34.5% · PASS", detail:"Gen 6 Aries revenue plus Scorpio exceeds one-third of company revenue.", source:"JPMorgan & Evercore conferences · 2026", confidence:"High", quarters:[8], families:["retimer","scorpio"] },
-  { id:"q2-gen6", period:"Q2 2026", metric:"PCIe Gen 6 portfolio share", result:"51.0% · PASS", detail:"Gen 6 across Aries and Scorpio exceeds 50% of company revenue.", source:"Q2 2026 earnings call", confidence:"High", quarters:[9], families:["retimer","scorpio"] },
-  { id:"module-mix", period:"Q2 2026", metric:"Aries module share", result:"10.0% · PASS", detail:"Smart cable modules equal the model's 10% Aries mix assumption.", source:"Model calibration", confidence:"Low–medium", quarters:[9], families:["module"] },
-  { id:"gen6-retimer", period:"Q2 2026", metric:"Gen 6 share of standalone retimer", result:"30.0% · PASS", detail:"The refined Gen 6 standalone-retimer mix is 30%, keeping Gen 5 larger through Q2 2026.", source:"Management crossover timing + model", confidence:"Medium", quarters:[9], families:["retimer"] },
+  { id:"fy24-share", period:"FY 2024", metric:"Aries share of revenue", result:"85.3% · PASS", detail:"The reconstructed Aries mix sits inside management's 85%–90% range.", source:"Deutsche Bank Technology Conference · Aug 2024", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/225343-deutsche-bank-technology-conference-2024/", searchPhrase:"85%-90% of your revenue", confidence:"Medium", quarters:[0,1,2,3], families:["retimer","module","gearbox"] },
+  { id:"fy25-growth", period:"FY 2025", metric:"Aries year-over-year growth", result:"70.0% · PASS", detail:"The model reproduces management's approximately 70% Aries growth comment.", source:"TD Cowen TMT Conference · May 2026", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/671903-td-cowen-s-54th-annual-technology-media-telecom-conference/", searchPhrase:"Aries portfolio grew by roughly 70% year-over-year", confidence:"High", quarters:[0,1,2,3,4,5,6,7], families:["retimer","module","gearbox"] },
+  { id:"taurus", period:"FY 2025", metric:"Taurus revenue and mix", result:"$128M / 15.0% · PASS", detail:"The source anchors the 15% mix; $128M is that share applied to reported FY2025 revenue.", source:"Evercore Global TMT Conference · Jun 2026", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/671933-2026-evercore-global-tmt-conference/", searchPhrase:"Last year, it was probably around 15% of total company revenue", confidence:"High", quarters:[4,5,6,7], families:["taurus"] },
+  { id:"scorpio", period:"FY 2025", metric:"Scorpio P-Series mix", result:"15.0% · PASS", detail:"Scorpio P-Series represented approximately 15% of full-year revenue.", source:"Evercore Global TMT Conference · Jun 2026", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/671933-2026-evercore-global-tmt-conference/", searchPhrase:"accounted for about 15% of total company revenue last year", confidence:"High", quarters:[4,5,6,7], families:["scorpio"] },
+  { id:"retimer-exit", period:"Q4 2025", metric:"Retimer-equivalent mix", result:"56.0% · PASS", detail:"Standalone retimers plus embedded module IC value land within the disclosed 55%–60% exit range.", source:"Roth Conference · Mar 2026", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/598337-the-38th-annual-roth-conference/", searchPhrase:"Exiting 2025, it was kind of down into the 55%-60% of revenue", confidence:"High", quarters:[7], families:["retimer","module"] },
+  { id:"q1-gen6", period:"Q1 2026", metric:"PCIe Gen 6 portfolio share", result:"34.5% · PASS", detail:"Gen 6 Aries plus Scorpio exceeds the one-third reference point for Q1.", source:"Q2 2026 earnings call · Aug 2026", sourceUrl:"https://earningscalls.dev/transcripts/astera-labs-inc_alab_earnings_call_transcript_2026-08-04", searchPhrase:"up from one-third in Q1", confidence:"High", quarters:[8], families:["retimer","scorpio"] },
+  { id:"q2-gen6", period:"Q2 2026", metric:"PCIe Gen 6 portfolio share", result:"51.0% · PASS", detail:"Gen 6 across Aries and Scorpio exceeds 50% of company revenue.", source:"Q2 2026 earnings call · Aug 2026", sourceUrl:"https://earningscalls.dev/transcripts/astera-labs-inc_alab_earnings_call_transcript_2026-08-04", searchPhrase:"representing more than 50% of our total revenue", confidence:"High", quarters:[9], families:["retimer","scorpio"] },
 ];
 
 const fmt = (value:number) => `$${value.toFixed(value >= 100 ? 1 : 2)}M`;
@@ -49,6 +47,7 @@ export default function Home() {
   const [selectedIndex, setSelectedIndex] = useState(9);
   const [hovered, setHovered] = useState<{ q:number; family:Family } | null>(null);
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
+  const [copiedAnchor, setCopiedAnchor] = useState<string | null>(null);
   const selected = quarters[selectedIndex];
   const anchor = anchors.find((a) => a.id === activeAnchor);
   const maxRevenue = 400;
@@ -74,6 +73,7 @@ export default function Home() {
         <div><span>Model integrity</span><strong>10 / 10</strong><small>quarters reconcile</small></div>
       </section>
 
+      <div className="evidence-workspace">
       <section className="dashboard-card">
         <div className="chart-header"><div><p className="kicker">Quarterly revenue structure</p><h2>Retimer IC is the bright foundation</h2></div><p className="chart-instruction">Hover an orange block to inspect its generation mix. Hover an anchor below to lift the revenue it constrains.</p></div>
         <div className="viz-grid">
@@ -113,12 +113,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="anchors-section">
-        <div className="anchors-heading"><div><p className="kicker">Evidence map</p><h2>Anchors that discipline the reconstruction</h2></div><p>Move across the checks. Related revenue blocks rise in the chart, making each constraint visible rather than hiding it in footnotes.</p></div>
-        <div className="anchor-grid">
-          {anchors.map((a)=><article key={a.id} tabIndex={0} className={`anchor-card ${activeAnchor===a.id?"active":""}`} onMouseEnter={()=>setActiveAnchor(a.id)} onMouseLeave={()=>setActiveAnchor(null)} onFocus={()=>setActiveAnchor(a.id)} onBlur={()=>setActiveAnchor(null)}><div className="anchor-meta"><span>{a.period}</span><span>{a.confidence}</span></div><h3>{a.metric}</h3><strong className="anchor-result">{a.result}</strong><div className="anchor-reveal"><p>{a.detail}</p><small>{a.source}</small></div></article>)}
+      <section className="anchors-section" aria-label="Evidence anchors">
+        <div className="anchors-heading"><div><p className="kicker">Evidence map</p><h2>Anchor checks</h2></div><p>Hover to lift related revenue. Open any check for its transcript; copy the phrase to find the exact passage.</p></div>
+        <div className="anchor-list">
+          {anchors.map((a)=><article key={a.id} className={`anchor-row ${activeAnchor===a.id?"active":""}`} onMouseEnter={()=>setActiveAnchor(a.id)} onMouseLeave={()=>setActiveAnchor(null)} onFocus={()=>setActiveAnchor(a.id)} onBlur={(e)=>{if(!e.currentTarget.contains(e.relatedTarget))setActiveAnchor(null)}}>
+            <a className="anchor-link" href={a.sourceUrl} target="_blank" rel="noreferrer" aria-label={`Open source for ${a.metric}`}>
+              <div className="anchor-line"><span>{a.period}</span><strong>{a.result}</strong></div><h3>{a.metric}</h3>
+              <div className="anchor-detail"><p>{a.detail}</p><small>{a.source} ↗</small></div>
+            </a>
+            <div className="search-phrase"><code>{a.searchPhrase}</code><button type="button" onClick={()=>{navigator.clipboard.writeText(a.searchPhrase);setCopiedAnchor(a.id);window.setTimeout(()=>setCopiedAnchor(null),1600)}} aria-label={`Copy search phrase for ${a.metric}`}>{copiedAnchor===a.id?"Copied":"Copy phrase"}</button></div>
+          </article>)}
         </div>
       </section>
+      </div>
 
       <footer>
         <div><strong>Method</strong><p>Product-family estimates reconcile exactly to reported quarterly revenue. Retimer generation splits, market shares and module IC content are modeled from management clues and external calibration.</p></div>
