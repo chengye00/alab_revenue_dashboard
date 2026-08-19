@@ -75,7 +75,7 @@ export default function Home() {
 
       <div className="evidence-workspace">
       <section className="dashboard-card">
-        <div className="chart-header"><div><p className="kicker">Quarterly revenue structure</p><h2>Retimer IC is the bright foundation</h2></div><p className="chart-instruction">Hover an orange block to inspect its generation mix. Hover an anchor below to lift the revenue it constrains.</p></div>
+        <div className="chart-header"><div><p className="kicker">Quarterly revenue structure</p><h2>Retimer IC is the bright foundation</h2></div><p className="chart-instruction">Hover an orange block to inspect its generation mix. Hover an anchor beside the chart to lift the revenue it constrains.</p></div>
         <div className="viz-grid">
           <div className="stack-chart-wrap">
             <div className="axis-label">USD millions</div>
@@ -100,7 +100,8 @@ export default function Home() {
             <div className="legend">{(Object.keys(familyMeta) as Family[]).map(f=><span key={f}><i style={{background:familyMeta[f].color}} />{familyMeta[f].label}</span>)}</div>
           </div>
 
-          <aside className="retimer-detail" aria-live="polite">
+          <aside className={`retimer-detail ${hovered?.family==="retimer"?"showing-data":"idle"}`} aria-live="polite">
+            {hovered?.family!=="retimer" ? <div className="detail-idle"><span className="idle-mark">↗</span><p className="kicker">Retimer IC detail</p><h3>Hover an orange revenue block</h3><p>The generation mix for that quarter will appear here, split into Gen 4, Gen 5 and Gen 6.</p></div> : <>
             <div className="detail-topline"><span>Retimer IC detail</span><strong>{selected.quarter}</strong></div>
             <div className="pie-wrap"><div className="pie" style={{background:`conic-gradient(#ffd166 0 ${gen4Pct}%, #ff8a3d ${gen4Pct}% ${gen4Pct+gen5Pct}%, #d9272e ${gen4Pct+gen5Pct}% 100%)`}} aria-label={`Retimer mix: Gen 4 ${gen4Pct.toFixed(1)}%, Gen 5 ${gen5Pct.toFixed(1)}%, Gen 6 ${gen6Pct.toFixed(1)}%`}><div><strong>{fmt(selected.retimer)}</strong><span>{(retimerShare*100).toFixed(1)}% of total</span></div></div></div>
             <div className="gen-list">
@@ -109,6 +110,7 @@ export default function Home() {
               <div><i className="gen6"/><span><b>Gen 6 & above</b><small>{fmt(selected.gen6)}</small></span><strong>{gen6Pct.toFixed(1)}%</strong></div>
             </div>
             <p className="detail-note">{chartSummary}</p>
+            </>}
           </aside>
         </div>
       </section>
