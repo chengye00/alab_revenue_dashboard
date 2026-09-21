@@ -18,7 +18,7 @@ const quarters: Quarter[] = [
   { quarter:"Q3 2025", total:230.575, retimer:135, module:13.5, gearbox:1.5, taurus:35, leo:5.575, scorpio:40, gen4:9.8, gen5:111.7, gen6:13.5 },
   { quarter:"Q4 2025", total:270.583, retimer:142.044, module:15.162, gearbox:2.394, taurus:43, leo:6.983, scorpio:61, gen4:10.2, gen5:106.27608, gen6:25.56792 },
   { quarter:"Q1 2026", total:308.361, retimer:182.961, module:20.557, gearbox:2.056, taurus:46, leo:10.287, scorpio:46.5, gen4:10.6, gen5:126.62075, gen6:45.74025 },
-  { quarter:"Q2 2026", total:392.4, retimer:184.8, module:21, gearbox:4.2, taurus:50, leo:7.4, scorpio:125, gen4:11, gen5:118.36, gen6:55.44 },
+  { quarter:"Q2 2026", total:392.4, retimer:195, module:22.159091, gearbox:4.431818, taurus:49, leo:6.809091, scorpio:115, gen4:11, gen5:123, gen6:61 },
 ];
 
 const familyMeta: Record<Family, { label:string; color:string }> = {
@@ -38,7 +38,7 @@ const anchors: Anchor[] = [
   { id:"scorpio", period:"FY 2025", metric:"Scorpio P-Series mix", result:"15.0% · PASS", detail:"Scorpio P-Series represented approximately 15% of full-year revenue.", source:"Evercore Global TMT Conference · Jun 2026", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/671933-2026-evercore-global-tmt-conference/", searchPhrase:"accounted for about 15% of total company revenue last year", confidence:"High", quarters:[4,5,6,7], families:["scorpio"] },
   { id:"retimer-exit", period:"Q4 2025", metric:"Retimer-equivalent mix", result:"56.0% · PASS", detail:"Standalone retimers plus embedded module IC value land within the disclosed 55%–60% exit range.", source:"Roth Conference · Mar 2026", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/598337-the-38th-annual-roth-conference/", searchPhrase:"Exiting 2025, it was kind of down into the 55%-60% of revenue", confidence:"High", quarters:[7], families:["retimer","module"] },
   { id:"q1-gen6", period:"Q1 2026", metric:"PCIe Gen 6 portfolio share", result:"34.5% · PASS", detail:"Gen 6 Aries plus Scorpio exceeds the one-third reference point for Q1.", source:"Q2 2026 earnings call · Aug 2026", sourceUrl:"https://earningscalls.dev/transcripts/astera-labs-inc_alab_earnings_call_transcript_2026-08-04", searchPhrase:"up from one-third in Q1", confidence:"High", quarters:[8], families:["retimer","scorpio"] },
-  { id:"q2-gen6", period:"Q2 2026", metric:"PCIe Gen 6 portfolio share", result:"51.0% · PASS", detail:"Gen 6 across Aries and Scorpio exceeds 50% of company revenue.", source:"Q2 2026 earnings call · Aug 2026", sourceUrl:"https://earningscalls.dev/transcripts/astera-labs-inc_alab_earnings_call_transcript_2026-08-04", searchPhrase:"representing more than 50% of our total revenue", confidence:"High", quarters:[9], families:["retimer","scorpio"] },
+  { id:"q2-gen6", period:"Q2 2026", metric:"PCIe Gen 6 portfolio share", result:"50.1% · PASS", detail:"Gen 6 across Aries and Scorpio remains above 50% of company revenue after the retimer revision.", source:"Q2 2026 earnings call · Aug 2026", sourceUrl:"https://stockanalysis.com/stocks/alab/transcripts/660931-q2-2026/", searchPhrase:"representing more than 50% of our total revenue", confidence:"High", quarters:[9], families:["retimer","scorpio"] },
 ];
 
 const fmt = (value:number) => `$${value.toFixed(value >= 100 ? 1 : 2)}M`;
@@ -68,8 +68,8 @@ export default function Home() {
 
       <section className="metric-strip" aria-label="Key metrics">
         <div><span>Latest reported revenue</span><strong>$392.4M</strong><small>Q2 2026</small></div>
-        <div><span>Standalone retimer IC</span><strong>$184.8M</strong><small>47.1% of revenue</small></div>
-        <div><span>Gen 6 within retimer IC</span><strong>30.0%</strong><small>$55.4M modeled</small></div>
+        <div><span>Standalone retimer IC</span><strong>$195.0M</strong><small>49.7% of revenue</small></div>
+        <div><span>Gen 6 within retimer IC</span><strong>31.3%</strong><small>$61.0M modeled</small></div>
         <div><span>Model integrity</span><strong>10 / 10</strong><small>quarters reconcile</small></div>
       </section>
 
