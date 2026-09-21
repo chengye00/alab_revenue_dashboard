@@ -85,7 +85,7 @@ export default function Home() {
               <div className="bars" role="img" aria-label="Stacked bar chart of quarterly ALAB revenue by product family">
                 {quarters.map((q, qi) => (
                   <button className={`bar-column ${selectedIndex===qi ? "selected" : ""}`} key={q.quarter} onFocus={()=>setSelectedIndex(qi)} onClick={()=>setSelectedIndex(qi)} aria-label={`${q.quarter}, total ${fmt(q.total)}`}>
-                    <span className="bar-total" style={{bottom:`calc(${(q.total/maxRevenue)*100}% + 6px)`}}>{q.total.toFixed(0)}</span>
+                    <span className="bar-total" style={{bottom:`calc(${(q.total/maxRevenue)*100}% + 8px)`}}>{q.total.toFixed(0)}</span>
                     <span className="bar" style={{height:`${(q.total/maxRevenue)*100}%`}}>
                       {(Object.keys(familyMeta) as Family[]).map((family) => {
                         const value = q[family] as number;
